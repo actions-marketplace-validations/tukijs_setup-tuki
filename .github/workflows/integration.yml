@@ -1,0 +1,52 @@
+name: Release integration
+on:
+  workflow_dispatch:
+    inputs:
+      tuki-version:
+        description: Published Tuki version or range
+        default: latest
+        type: string
+  workflow_call:
+    inputs:
+      tuki-version:
+        description: Published Tuki version or range
+        default: latest
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, macos-26-intel, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./
+        id: setup
+        with:
+          tuki-version: ${{ inputs.tuki-version }}
+      - name: Check installed runtime
+        shell: bash
+        env:
+          EXPECTED: ${{ steps.setup.outputs.tuki-version }}
+          TUKI_PATH: ${{ steps.setup.outputs.tuki-path }}
+        run: |
+          test "$(tuki --version)" = "tuki $EXPECTED"
+          test "$("$TUKI_PATH" --version)" = "tuki $EXPECTED"
+          tuki -e 'console.log("setup-tuki smoke test")'
+      - uses: ./
+        id: cached
+        with:
+          tuki-version: ${{ inputs.tuki-version }}
+      - name: Check cache reuse
+        shell: bash
+        env:
+          FIRST: ${{ steps.setup.outputs.tuki-path }}
+          SECOND: ${{ steps.cached.outputs.tuki-path }}
+        run: test "$FIRST" = "$SECOND"

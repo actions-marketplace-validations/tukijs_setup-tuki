@@ -1,0 +1,21 @@
+name: Setup Tuki
+description: Install the Tuki JavaScript and TypeScript runtime
+author: Tuki contributors
+branding:
+  icon: terminal
+  color: gray-dark
+inputs:
+  tuki-version:
+    description: Stable Tuki version, semver range, or latest
+    default: latest
+  token:
+    description: GitHub token for release API requests
+    default: ${{ github.token }}
+outputs:
+  tuki-version:
+    description: Installed Tuki version
+  tuki-path:
+    description: Absolute path to the Tuki executable
+runs:
+  using: node24
+  main: src/index.cjs
