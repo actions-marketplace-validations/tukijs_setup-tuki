@@ -2,14 +2,14 @@
 
 Install [Tuki](https://github.com/tukijs/tuki), a JavaScript and TypeScript runtime, in GitHub Actions.
 
-> The action is under development. A published Tuki release is required. The `v1` action tag is not available until the first action release; use `@main` for development testing once a runtime release exists.
+The action installs published Tuki releases. Action versions and runtime versions are independent.
 
 ## Usage
 
 ```yaml
 steps:
   - uses: actions/checkout@v7
-  - uses: tukijs/setup-tuki@v1
+  - uses: tukijs/setup-tuki@0.1.0
     with:
       tuki-version: latest
   - run: tuki --version
@@ -19,9 +19,9 @@ steps:
 Pin a version or select a compatible stable release:
 
 ```yaml
-- uses: tukijs/setup-tuki@v1
+- uses: tukijs/setup-tuki@0.1.0
   with:
-    tuki-version: '0.1.0'
+    tuki-version: '0.1.2'
 ```
 
 | Input | Default | Description |
